@@ -1,4 +1,4 @@
-import { useAxiosWithAuth } from "@/lib/axios";
+import axiosInstance, { useAxiosWithAuth } from "@/lib/axios";
 
 export function useGamesApi() {
   const axios = useAxiosWithAuth();
@@ -14,14 +14,28 @@ export function useGamesApi() {
   };
 }
 
-
-export function Getgame() {
-  const axios = useAxiosWithAuth();
-
+export function useGamesApiPublic() {
   const getGames = async () => {
-    const res = await axios.get("/api/games");
+    const res = await axiosInstance.get("/games");
     return res.data.data.entries;
   };
 
   return { getGames };
+}
+
+export function getDificult() {
+  const getDificult = async () => {
+    const res = await axiosInstance.get("/difficulties");
+    return res.data.data.entries;
+  };
+
+  return { getDificult };
+}
+export function getCategories() {
+  const getCategories = async () => {
+    const res = await axiosInstance.get("/categories");
+    return res.data.data.entries;
+  };
+
+  return { getCategories };
 }

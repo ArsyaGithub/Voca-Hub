@@ -1,26 +1,21 @@
 "use client";
 
 import React, { useState } from "react";
-import BasicInfoCard from "@/components/BasicInfoCard";
-import MediaUploadCard from "@/components/MediaUploadCard";
-import UploadSidebar from "@/components/UploadSideBar";
+import BasicInfoCard from "@/components/UploadGame/BasicInfoCard";
+import MediaUploadCard from "@/components/UploadGame/MediaUploadCard";
+import UploadSidebar from "@/components/UploadGame/UploadSideBar";
 import { useGamesApi } from "@/lib/api/game";
-export interface GameFormData {
-  title: string;
-  description: string;
-  category: string;
-  difficulty: string;
-  file: File | null;
-}
+import type { gameUpload } from "@/lib/type/games";
 
 function UploadGamePage() {
   const { uploadGame } = useGamesApi();
 
-  const [formData, setFormData] = useState<GameFormData>({
+  const [formData, setFormData] = useState<gameUpload>({
     title: "",
     description: "",
-    category: "",
-    difficulty: "",
+    category_id: [],
+    difficulty_id: null,
+    thumbnail: null,
     file: null,
   });
 
@@ -30,9 +25,9 @@ function UploadGamePage() {
   >("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const updateField = <K extends keyof GameFormData>(
+  const updateField = <K extends keyof gameUpload>(
     key: K,
-    value: GameFormData[K]
+    value: gameUpload[K]
   ) => {
     setFormData((prev) => ({ ...prev, [key]: value }));
   };
@@ -48,8 +43,23 @@ function UploadGamePage() {
       setUploadStatus("error");
       return;
     }
+    if (!formData.thumbnail) {
+      setErrorMessage("Thumbnail game wajib diupload (rasio 19:6).");
+      setUploadStatus("error");
+      return;
+    }
     if (!formData.file) {
       setErrorMessage("File game (ZIP) wajib diupload.");
+      setUploadStatus("error");
+      return;
+    }
+    if (formData.category_id.length === 0) {
+      setErrorMessage("Pilih minimal 1 kategori.");
+      setUploadStatus("error");
+      return;
+    }
+    if (!formData.difficulty_id) {
+      setErrorMessage("Pilih tingkat kesulitan.");
       setUploadStatus("error");
       return;
     }
@@ -60,11 +70,16 @@ function UploadGamePage() {
 
     try {
       const data = new FormData();
-      data.append("file", formData.file);
       data.append("title", formData.title);
       data.append("description", formData.description);
-      if (formData.category) data.append("category", formData.category);
-      if (formData.difficulty) data.append("difficulty", formData.difficulty);
+      data.append("file", formData.file);
+      data.append("thumbnail", formData.thumbnail);
+      data.append("difficulty_id", String(formData.difficulty_id));
+
+      // Append each category_id individually for array support
+      formData.category_id.forEach((id) => {
+        data.append("category_id", String(id));
+      });
 
       await uploadGame(data);
 
@@ -73,8 +88,9 @@ function UploadGamePage() {
       setFormData({
         title: "",
         description: "",
-        category: "",
-        difficulty: "",
+        category_id: [],
+        difficulty_id: null,
+        thumbnail: null,
         file: null,
       });
     } catch (err: unknown) {
@@ -124,7 +140,9 @@ function UploadGamePage() {
             <BasicInfoCard formData={formData} updateField={updateField} />
             <MediaUploadCard
               file={formData.file}
+              thumbnail={formData.thumbnail}
               onFileChange={(file) => updateField("file", file)}
+              onThumbnailChange={(thumb) => updateField("thumbnail", thumb)}
             />
           </div>
 

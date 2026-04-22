@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { GameSection } from "@/components/Game/GameSection";
-import { Getgame } from "@/lib/api/game";
-import { game } from "@/lib/type/game";
+import { useGamesApiPublic } from "@/lib/api/game";
+import { game } from "@/lib/type/games";
 import { formatDistanceToNow } from "date-fns";
 import { id } from "date-fns/locale";
 export default function Page() {
-  const { getGames } = Getgame();
+  const { getGames } = useGamesApiPublic();
   const [games, setGames] = useState<game[]>([]);
 
   useEffect(() => {

@@ -1,5 +1,5 @@
 import { GameCard } from "./GameCard";
-import { game } from "@/lib/type/game";
+import { game } from "@/lib/type/games";
 
 export function GameSection({ games }: { games: game[] }) {
   return (

@@ -44,12 +44,16 @@ export default function Home() {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto">
+            <Link href="/all-games">
             <Button size="lg" className="h-14 px-8 text-base font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 rounded-full w-full sm:w-auto shadow-lg shadow-zinc-900/50">
               Explore Games
             </Button>
+            </Link>
+            <Link href="/upload-game">
             <Button size="lg" variant="outline" className="h-14 px-8 text-base font-medium border-zinc-800 hover:bg-zinc-800 hover:text-zinc-100 text-zinc-400 rounded-full w-full sm:w-auto bg-transparent">
               Upload Your Game &rarr;
             </Button>
+            </Link>
           </div>
         </div>
 
@@ -80,7 +84,7 @@ export default function Home() {
               <Flame className="w-6 h-6 text-orange-500" fill="currentColor" />
               Trending this week
             </h2>
-            <Link href="#" className="text-sm font-medium text-lime-400 hover:text-lime-300 transition-colors flex items-center gap-1 group">
+            <Link href="/all-games" className="text-sm font-medium text-lime-400 hover:text-lime-300 transition-colors flex items-center gap-1 group">
               see all <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
             </Link>
           </div>
@@ -184,9 +188,11 @@ export default function Home() {
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto z-10 shrink-0">
+            <Link href="/upload-game">
             <Button size="lg" className="h-14 px-8 text-base font-semibold bg-zinc-100 hover:bg-zinc-200 text-zinc-900 rounded-xl">
               Upload a Game
             </Button>
+            </Link>
             <Button size="lg" variant="outline" className="h-14 px-8 text-base font-medium border-zinc-700 hover:bg-zinc-800 hover:text-zinc-100 text-zinc-300 rounded-xl bg-transparent">
               Read the Guide
             </Button>
